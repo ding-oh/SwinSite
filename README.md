@@ -89,7 +89,7 @@ jupyter lab notebooks/predict_and_visualize.ipynb
 <p align="center">
   <i>Overall architecture of SwinSite. (a) Patch Merging3D, Patch Expanding3D and Conv Block3D modules. (b) The
   U-shaped encoder–decoder with skip connections. (c) Swin Block3D, alternating window-based (W-MSA) and
-  shifted-window (SW-MSA) attention. Figure 1 of the paper (CC BY-NC-ND 4.0).</i>
+  shifted-window (SW-MSA) attention. Figure 1 of the paper.</i>
 </p>
 
 **Input.** Each heavy atom carries 18 features: atom type, hybridization, numbers of heavy-atom and heteroatom
@@ -110,7 +110,7 @@ the grid border are removed, and connected components are kept as pocket candida
 probability (`swinsite/pockets.py`).
 
 **Large proteins.** A protein spanning more than 70 Å along any axis does not fit one grid. Grid centers are then
-sampled from its atoms by farthest-point sampling, at least 30 Å apart (`--spacing`); each center gets its own grid,
+sampled from its Cα atoms by farthest-point sampling, at least 30 Å apart (`--spacing`); each center gets its own grid,
 and the predictions are merged by voxel-wise maximum before segmentation (`swinsite/surface.py`).
 
 ## Project structure
@@ -153,5 +153,4 @@ If you use SwinSite, please cite:
 
 ## License
 
-The code is released under the Apache License 2.0 (`LICENSE`). The architecture figure is Figure 1 of the paper,
-published under CC BY-NC-ND 4.0.
+The code is released under the Apache License 2.0 (`LICENSE`).
