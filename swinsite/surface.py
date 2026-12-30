@@ -1,8 +1,8 @@
 """Surface mode for proteins larger than one grid box.
 
 A protein whose heavy atoms span more than 2 * MAX_DIST = 70 Å along any axis does not fit one grid. Grid centers are
-then chosen among the protein atoms by farthest-point sampling, at least `spacing` Å apart; each center gets its own
-70 Å grid, and the predicted densities are merged into one global grid by taking the voxel-wise maximum.
+then chosen among its Cα atoms by farthest-point sampling, at least `spacing` Å apart; each center gets its own 70 Å
+grid, and the predicted densities are merged into one global grid by taking the voxel-wise maximum.
 """
 
 import numpy as np
@@ -14,7 +14,7 @@ from .grid import SIGMA
 from .grid import make_grid
 
 LARGE_SPAN = 2 * MAX_DIST    # span above which surface mode is used, Å
-CENTER_STRIDE = 10           # every 10th heavy atom is a candidate grid center
+CENTER_STRIDE = 10           # every 10th heavy atom, the candidate centers for a structure without Cα atoms
 
 
 def is_large_protein(coords, threshold=LARGE_SPAN):
@@ -43,9 +43,26 @@ def farthest_point_sampling(points, min_spacing):
     return points[selected]
 
 
-def surface_centers(prot_coords, spacing=30.0):
-    """Grid centers [M, 3]: farthest-point samples, spacing Å apart, of every CENTER_STRIDE-th heavy atom."""
-    return farthest_point_sampling(np.array(prot_coords[::CENTER_STRIDE].tolist()), spacing)
+def ca_coords(mol):
+    """Coordinates [M, 3] of the atoms named CA in a residue, empty when the structure names no atoms."""
+    coords = []
+    for atom in mol.atoms:
+        residue = atom.OBAtom.GetResidue()
+        if residue is not None and residue.GetAtomID(atom.OBAtom).strip() == 'CA':
+            coords.append(atom.coords)
+    return np.array(coords, dtype=np.float64).reshape(-1, 3)
+
+
+def surface_centers(mol, prot_coords, spacing=30.0):
+    """Grid centers [M, 3]: farthest-point samples, spacing Å apart, of the protein's Cα atoms.
+
+    A structure whose atoms carry no residue names, such as one read from a format that does not store them, falls
+    back to every CENTER_STRIDE-th heavy atom.
+    """
+    points = ca_coords(mol)
+    if len(points) == 0:
+        points = np.asarray(prot_coords, dtype=np.float64)[::CENTER_STRIDE]
+    return farthest_point_sampling(points, spacing)
 
 
 def make_subgrid(all_coords, all_features, center, max_dist=MAX_DIST, scale=SCALE, sigma=SIGMA):

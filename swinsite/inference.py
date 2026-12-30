@@ -73,7 +73,7 @@ def predict_protein(mol, models, device='cpu', spacing=30.0, max_dist=MAX_DIST, 
         return (*extract_pockets(density, origin, step, mol), span)
 
     predictions = []
-    for center in surface_centers(prot_coords, spacing):
+    for center in surface_centers(mol, prot_coords, spacing):
         center = np.array(center, dtype=np.float64)
         grid, origin, step = make_subgrid(prot_coords, prot_features, center, max_dist, scale, sigma=sigma)
         if grid is None:
