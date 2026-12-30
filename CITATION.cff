@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "SwinSite"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/ding-oh/SwinSite"
+authors:
+  - family-names: Kim
+    given-names: Dongwoo
+    orcid: "https://orcid.org/0009-0000-6141-060X"
+  - family-names: Lee
+    given-names: Juyong
+    orcid: "https://orcid.org/0000-0003-1174-4358"
+preferred-citation:
+  type: article
+  title: "SwinSite: 3D Structure-Based Prediction of Protein–Ligand Binding Sites Using a Combined Vision Transformer and Convolution Model"
+  authors:
+    - family-names: Kim
+      given-names: Dongwoo
+      orcid: "https://orcid.org/0009-0000-6141-060X"
+    - family-names: Lee
+      given-names: Juyong
+      orcid: "https://orcid.org/0000-0003-1174-4358"
+  journal: "Journal of Chemical Information and Modeling"
+  volume: 66
+  issue: 5
+  start: 2551
+  end: 2559
+  year: 2026
+  doi: "10.1021/acs.jcim.5c02734"

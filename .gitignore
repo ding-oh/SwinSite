@@ -1,6 +1,15 @@
-*.ckpt
-*.egg-info
-*.log
+# Prediction outputs
+output/
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
 .ipynb_checkpoints/
-*.png
-*.png
+.venv/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

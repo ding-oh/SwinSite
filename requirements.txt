@@ -1,0 +1,13 @@
+# PyTorch: install the build for your CUDA version first (https://pytorch.org); the CPU build also works.
+torch
+einops
+h5py
+numpy
+scipy
+scikit-image
+openbabel-wheel
+tqdm
+
+# The visualization notebook (notebooks/predict_and_visualize.ipynb)
+py3Dmol
+jupyterlab
